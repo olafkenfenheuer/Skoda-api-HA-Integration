@@ -44,6 +44,7 @@ from .const import (
     DOMAIN,
     MAX_SCAN_INTERVAL_MINUTES,
     MIN_SCAN_INTERVAL_MINUTES,
+    SCAN_INTERVAL_STEP_MINUTES,
     NOTIFY_DOMAIN,
 )
 
@@ -297,6 +298,7 @@ class SkodaConnectOptionsFlow(OptionsFlow):
                     NumberSelectorConfig(
                         min=MIN_SCAN_INTERVAL_MINUTES,
                         max=MAX_SCAN_INTERVAL_MINUTES,
+                        step=SCAN_INTERVAL_STEP_MINUTES,
                         mode=NumberSelectorMode.BOX,
                         unit_of_measurement="min",
                     )
@@ -307,6 +309,7 @@ class SkodaConnectOptionsFlow(OptionsFlow):
                     NumberSelectorConfig(
                         min=MIN_SCAN_INTERVAL_MINUTES,
                         max=MAX_SCAN_INTERVAL_MINUTES,
+                        step=SCAN_INTERVAL_STEP_MINUTES,
                         mode=NumberSelectorMode.BOX,
                         unit_of_measurement="min",
                     )

@@ -110,7 +110,7 @@ want to try a pre-release), add it as a custom repository instead:
 4. Home Assistant validates the key and creates one device per vehicle with all applicable
    entities.
 5. After setup, open the integration's **Configure** dialog to change:
-   - the polling interval (1-1440 minutes, default 10),
+   - the polling interval (0.5-1440 minutes in steps of 0.5, default 10),
    - the shorter polling interval used **while charging** (default 5),
    - whether that charging interval is **also used while the cable is plugged in** (default off),
    - read-only mode,
@@ -359,9 +359,9 @@ The API currently allows **48 requests per hour per VIN** (documented as not fin
 costs one request per vehicle, and every remote command costs one more. Therefore this
 integration:
 
-- Defaults to a 10-minute polling interval (6 requests/hour) with a 1-minute minimum (note: a 1-minute
-  interval is 60 requests/hour and exceeds the quota of 48, so it only works for short periods; about 2 minutes
-  or more is sustainable and leaves room for commands), and to 5 minutes
+- Defaults to a 10-minute polling interval (6 requests/hour) with a 30-second minimum in steps of 30 seconds (note: 30 seconds are 120 and
+  1 minute is 60 requests/hour, both exceed the quota of 48, so they only work for short periods; about 2
+  minutes or more is sustainable and leaves room for commands), and to 5 minutes
   while a vehicle is charging, or plugged in if you enable that option (12 requests/hour - leave room
   for commands).
 - Does not refresh after every command; commands are accepted asynchronously (HTTP 202), so

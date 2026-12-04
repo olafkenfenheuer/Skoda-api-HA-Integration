@@ -113,7 +113,7 @@ oder du eine Vorabversion testen möchtest), füge sie stattdessen als benutzerd
    bietet keine Fahrzeugliste, daher müssen die VINs manuell eingegeben werden.
 4. Home Assistant prüft den Schlüssel und legt pro Fahrzeug ein Gerät mit allen passenden Entitäten an.
 5. Nach der Einrichtung kannst du im Dialog **Konfigurieren** einstellen:
-   - das Abfrageintervall (1–1440 Minuten, Standard 10),
+   - das Abfrageintervall (0,5–1440 Minuten in Schritten von 0,5, Standard 10),
    - das kürzere Intervall **während des Ladens** (Standard 5),
    - ob dieses Ladeintervall **auch bei eingestecktem Ladekabel** gilt (Standard aus),
    - den Nur-Lese-Modus,
@@ -355,7 +355,7 @@ Jedes Aufwecken (oder warum es entfiel oder fehlschlug) und jeder Alarm wird im 
 Die API erlaubt derzeit **48 Anfragen pro Stunde und VIN** (laut Dokumentation noch nicht final).
 Ein Poll kostet eine Anfrage pro Fahrzeug, jeder Fernbefehl eine weitere. Deshalb:
 
-- Standardintervall 10 Minuten (6 Anfragen/Stunde) bei 1 Minute Minimum (1 Minute sind 60 Anfragen/Stunde und überschreiten das Kontingent von 48, taugt also nur kurzzeitig; ab etwa 2 Minuten dauerhaft tragbar), und 5 Minuten, solange ein
+- Standardintervall 10 Minuten (6 Anfragen/Stunde) bei 0,5 Minuten (30 Sekunden) Minimum in Schritten von 0,5 (0,5 Minuten sind 120 und 1 Minute 60 Anfragen/Stunde und überschreiten das Kontingent von 48, taugt also nur kurzzeitig; ab etwa 2 Minuten dauerhaft tragbar), und 5 Minuten, solange ein
   Fahrzeug lädt bzw. – mit aktivierter Option – eingesteckt ist (12 Anfragen/Stunde – lass Platz für Befehle).
 - Nach Befehlen wird nicht jedes Mal aktualisiert; Befehle werden asynchron angenommen (HTTP 202),
   daher wird 30 Sekunden nach dem letzten Befehl einmal aktualisiert.

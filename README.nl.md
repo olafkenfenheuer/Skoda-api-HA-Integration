@@ -102,7 +102,7 @@ vernieuwd, of je wilt een pre-release uitproberen), voeg ze dan als aangepaste r
 2. Ga naar **Instellingen → Apparaten & services → Integratie toevoegen** en zoek "Škoda API Connect".
 3. Voer de API-sleutel en het VIN van elk voertuig in (meerdere VIN's gescheiden door komma's).
    De API heeft geen voertuiglijst, dus de VIN's moeten handmatig worden ingevoerd.
-4. Via **Configureren** wijzig je het pollinginterval (1-1440 minuten, standaard 10) of zet je
+4. Via **Configureren** wijzig je het pollinginterval (0,5-1440 minuten in stappen van 0,5, standaard 10) of zet je
    de alleen-lezen-modus aan. Optioneel gebruik je het laadinterval ook zolang de laadkabel is aangesloten.
    Daar kies je ook de notify-services die het [parkeeralarm](#parkeeralarm) krijgen, of de entiteiten van een
    verwijderd [laadprofiel](#laadprofielen) worden verwijderd (alleen zichtbaar voor voertuigen met laadprofielen,
@@ -333,7 +333,7 @@ de sensor **Geparkeerd, niet beveiligd** te staan, zodat je achteraf ziet waarom
 De API staat momenteel **48 verzoeken per uur per VIN** toe (niet definitief). Een poll kost
 één verzoek per voertuig, elk commando nog één. Daarom:
 
-- is het standaardinterval 10 minuten (minimaal 1; 1 minuut is 60 verzoeken per uur en overschrijdt de limiet van 48, dus alleen kortstondig bruikbaar; vanaf ongeveer 2 minuten houdbaar) en 5 minuten tijdens het laden (of bij aangesloten kabel, als je die optie aanzet);
+- is het standaardinterval 10 minuten (minimaal 0,5 in stappen van 0,5; 0,5 minuut is 120 en 1 minuut 60 verzoeken per uur en dat overschrijdt de limiet van 48, dus alleen kortstondig bruikbaar; vanaf ongeveer 2 minuten houdbaar) en 5 minuten tijdens het laden (of bij aangesloten kabel, als je die optie aanzet);
 - wordt na commando's slechts één keer ververst, 30 seconden na het laatste commando;
 - worden HTTP 429-antwoorden herkend en wordt het pollen gepauzeerd voor de door de API gemelde wachttijd (`Retry-After`,
   `RateLimit-Reset` of foutmelding; plus 30 seconden; maximaal 1 uur, 15 minuten als de API geen wachttijd geeft);

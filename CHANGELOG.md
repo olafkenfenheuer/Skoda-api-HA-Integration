@@ -7,6 +7,10 @@ All notable changes to this integration are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The polling intervals (options flow and the per-vehicle polling interval numbers) can now be set in steps of 0.5 minutes, with a minimum of 0.5 minutes (30 seconds). Whole values are still stored and shown as whole numbers. Note that the API allows 48 requests per hour and VIN: 0.5 minutes (120 requests/hour) and 1 minute (60 requests/hour) exceed this quota and make polling pause after HTTP 429 responses, so use them only for short periods.
+
 ## [0.5.14]
 
 ### Added
