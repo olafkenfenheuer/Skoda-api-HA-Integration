@@ -355,12 +355,13 @@ Each wake-up (or why it was skipped or failed) and each alert is written to the 
 
 ### Rate limits
 
-The API currently allows **20 requests per hour per VIN** (documented as not final). A poll
+The API currently allows **48 requests per hour per VIN** (documented as not final). A poll
 costs one request per vehicle, and every remote command costs one more. Therefore this
 integration:
 
-- Defaults to a 10-minute polling interval (6 requests/hour) with a 3-minute minimum (3 minutes alone use the whole quota of 20 requests/hour, leaving no room for
-  commands), and to 5 minutes
+- Defaults to a 10-minute polling interval (6 requests/hour) with a 1-minute minimum (note: a 1-minute
+  interval is 60 requests/hour and exceeds the quota of 48, so it only works for short periods; about 2 minutes
+  or more is sustainable and leaves room for commands), and to 5 minutes
   while a vehicle is charging, or plugged in if you enable that option (12 requests/hour - leave room
   for commands).
 - Does not refresh after every command; commands are accepted asynchronously (HTTP 202), so
