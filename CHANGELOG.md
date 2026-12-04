@@ -7,6 +7,8 @@ All notable changes to this integration are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.5.14]
+
 ### Added
 
 - Charging current of the vehicle (new operation `setChargingCurrent` of API 1.3.0, `PUT charging/current`). Which request field the vehicle accepts is read from `vehicleDependentParameters` of the operation: vehicles that take `chargingCurrent` get the select **Charging current** (`MAXIMUM` / `REDUCED`), vehicles that take `maxChargingCurrentAmpere` get the number **Charging current** in ampere (6-32 A, the vehicle rejects values it does not accept). The entity is created as soon as the vehicle lists its field, which can be later than the first poll. Like the other controls it shows the expected value until the vehicle reports it and is blocked in read-only mode. A change costs one request of the API quota.
