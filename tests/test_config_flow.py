@@ -167,7 +167,7 @@ async def test_options_flow_rejects_below_minimum(hass: HomeAssistant, mock_entr
     try:
         await hass.config_entries.options.async_configure(
             result["flow_id"],
-            {CONF_SCAN_INTERVAL: 1, CONF_CHARGING_SCAN_INTERVAL: 5, CONF_READ_ONLY: False},
+            {CONF_SCAN_INTERVAL: 0, CONF_CHARGING_SCAN_INTERVAL: 5, CONF_READ_ONLY: False},
         )
     except vol.Invalid:
         return
