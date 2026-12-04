@@ -297,6 +297,9 @@
       },
       "profile_min_charge": {
         "name": "{profile}: minimálne nabitie"
+      },
+      "charging_current": {
+        "name": "Nabíjací prúd"
       }
     },
     "select": {
@@ -305,6 +308,9 @@
       },
       "profile_max_current": {
         "name": "{profile}: nabíjací prúd"
+      },
+      "charging_current": {
+        "name": "Nabíjací prúd"
       }
     }
   },

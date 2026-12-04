@@ -297,6 +297,9 @@
       },
       "profile_min_charge": {
         "name": "{profile}: minimale laadgrens"
+      },
+      "charging_current": {
+        "name": "Laadstroom"
       }
     },
     "select": {
@@ -305,6 +308,9 @@
       },
       "profile_max_current": {
         "name": "{profile}: laadstroom"
+      },
+      "charging_current": {
+        "name": "Laadstroom"
       }
     }
   },

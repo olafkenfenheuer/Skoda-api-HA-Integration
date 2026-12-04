@@ -74,3 +74,12 @@ MIN_AUX_DURATION_MINUTES: Final = 10
 MAX_AUX_DURATION_MINUTES: Final = 60
 
 MANUFACTURER: Final = "Škoda"
+
+# Request field of the setChargingCurrent operation (PUT charging/current) the vehicle accepts:
+# the level (MAXIMUM / REDUCED) or the current in ampere. The API takes exactly one of them.
+CHARGING_CURRENT_LEVEL: Final = "chargingCurrent"
+CHARGING_CURRENT_AMPERE: Final = "maxChargingCurrentAmpere"
+CHARGING_CURRENT_LEVELS: Final = ("MAXIMUM", "REDUCED")
+# Range of the ampere number; the vehicle rejects values it does not accept.
+MIN_CHARGING_CURRENT_AMPERE: Final = 6
+MAX_CHARGING_CURRENT_AMPERE: Final = 32

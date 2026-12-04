@@ -297,6 +297,9 @@
       },
       "profile_min_charge": {
         "name": "{profile} : charge minimale"
+      },
+      "charging_current": {
+        "name": "Courant de charge"
       }
     },
     "select": {
@@ -305,6 +308,9 @@
       },
       "profile_max_current": {
         "name": "{profile} : courant de charge"
+      },
+      "charging_current": {
+        "name": "Courant de charge"
       }
     }
   },

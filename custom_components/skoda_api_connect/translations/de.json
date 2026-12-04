@@ -297,6 +297,9 @@
       },
       "profile_min_charge": {
         "name": "{profile}: minimale Ladegrenze"
+      },
+      "charging_current": {
+        "name": "Ladestrom"
       }
     },
     "select": {
@@ -305,6 +308,9 @@
       },
       "profile_max_current": {
         "name": "{profile}: Ladestrom"
+      },
+      "charging_current": {
+        "name": "Ladestrom"
       }
     }
   },

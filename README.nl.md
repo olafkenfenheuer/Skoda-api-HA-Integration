@@ -25,8 +25,8 @@ externe client-bibliotheek.
 | `climate` | Airco op afstand (aan/uit, actieve ventilatie als het voertuig die ondersteunt, doeltemperatuur), standkachel (alleen voor voertuigen die er een hebben, zie [Standkachel](#standkachel)) |
 | `switch` | Laden starten/stoppen, stekker na het laden ontgrendelen per laadprofiel (zie [Laadprofielen](#laadprofielen)) |
 | `button` | API nu opvragen (vraagt de MyŠkoda-API direct op voor het voertuig; kost één verzoek van het API-quotum en wordt geweigerd tijdens een rate limit), Voertuig wakker maken (zie hieronder) |
-| `number` | Laadlimiet (doel-laadniveau), pollinginterval per voertuig (normaal / tijdens laden), automatisch wekken van een ladend voertuig, wachttijd parkeeralarm, looptijd standkachel, laaddoel per laadprofiel |
-| `select` | Laadmodus (alleen als het voertuig zijn beschikbare laadmodi meldt), laadstroom per laadprofiel |
+| `number` | Laadlimiet (doel-laadniveau), pollinginterval per voertuig (normaal / tijdens laden), automatisch wekken van een ladend voertuig, wachttijd parkeeralarm, looptijd standkachel, laaddoel per laadprofiel, laadstroom in ampère (alleen als het voertuig voor `setChargingCurrent` een ampèrewaarde accepteert) |
+| `select` | Laadmodus (alleen als het voertuig zijn beschikbare laadmodi meldt), laadstroom per laadprofiel, laadstroom van het voertuig als MAXIMUM / REDUCED (alleen als het voertuig voor `setChargingCurrent` een niveau accepteert) |
 
 Sensoren en bediening worden alleen aangemaakt voor de gegevens en acties die jouw voertuig
 meldt. In de opties kun je de **alleen-lezen-modus** inschakelen om alle bediening uit te
@@ -37,7 +37,7 @@ zetten.
 Deze integratie gebruikt uitsluitend de publieke MyŠkoda-API. Vergrendelen/ontgrendelen,
 toeteren & knipperen, een echte wake-up-aanroep (de knop "Voertuig wakker maken" is slechts een omweg, zie hieronder), ruitverwarming, accuzorgmodus,
 buitentemperatuur en softwareversie zijn daarom niet mogelijk: de publieke API heeft
-daarvoor geen endpoint. De maximale laadstroom is alleen per laadprofiel te wijzigen (zie hieronder), niet als algemene instelling. De vergrendeling is een alleen-lezen `binary_sensor`.
+daarvoor geen endpoint. De maximale laadstroom van het voertuig is alleen te wijzigen als het de operatie `setChargingCurrent` meldt (API 1.3.0; het voertuig bepaalt of het een niveau of een ampèrewaarde accepteert), anders alleen per laadprofiel (zie hieronder). De vergrendeling is een alleen-lezen `binary_sensor`.
 
 ## Ondersteunde talen
 

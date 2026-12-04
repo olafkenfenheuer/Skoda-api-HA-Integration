@@ -297,6 +297,9 @@
       },
       "profile_min_charge": {
         "name": "{profile}: Mindestluedstand"
+      },
+      "charging_current": {
+        "name": "Luedstroum"
       }
     },
     "select": {
@@ -305,6 +308,9 @@
       },
       "profile_max_current": {
         "name": "{profile}: Luedstroum"
+      },
+      "charging_current": {
+        "name": "Luedstroum"
       }
     }
   },

@@ -13,7 +13,7 @@ from typing import Any
 
 from aiohttp import ClientError, ClientResponse, ClientSession, ClientTimeout
 
-from .const import API_BASE_URL
+from .const import API_BASE_URL, CHARGING_CURRENT_AMPERE, CHARGING_CURRENT_LEVEL
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -207,6 +207,23 @@ class SkodaVehicle:
             "auxiliaryHeating", "state"
         ) not in (None, "UNSUPPORTED")
 
+    def charging_current_parameter(self) -> str | None:
+        """Return the request field of ``setChargingCurrent`` the vehicle accepts, if known.
+
+        The operation names exactly one of ``chargingCurrent`` (MAXIMUM / REDUCED) and
+        ``maxChargingCurrentAmpere`` in ``vehicleDependentParameters``. The list stays empty
+        while the vehicle's charging settings cannot be retrieved, so None means: not (yet)
+        known, not "unsupported".
+        """
+        for operation in self.data.get("operations") or []:
+            if not isinstance(operation, dict) or operation.get("name") != "setChargingCurrent":
+                continue
+            for parameter in operation.get("vehicleDependentParameters") or []:
+                name = parameter.get("name") if isinstance(parameter, dict) else parameter
+                if name in (CHARGING_CURRENT_LEVEL, CHARGING_CURRENT_AMPERE):
+                    return name
+        return None
+
     def charging_profiles(self) -> list[dict[str, Any]]:
         """Return the charging profiles (saved charging locations) the vehicle reports."""
         profiles = self.get("chargingProfiles", "profiles")
@@ -368,6 +385,14 @@ class SkodaApi:
     async def set_charge_mode(self, vin: str, mode: str) -> None:
         """Change the charge mode."""
         await self._command("PUT", vin, "charging/mode", {"chargeMode": mode})
+
+    async def set_charging_current_level(self, vin: str, level: str) -> None:
+        """Set the charging current as a level (MAXIMUM or REDUCED)."""
+        await self._command("PUT", vin, "charging/current", {CHARGING_CURRENT_LEVEL: level})
+
+    async def set_charging_current_ampere(self, vin: str, ampere: int) -> None:
+        """Set the maximum charging current in ampere."""
+        await self._command("PUT", vin, "charging/current", {CHARGING_CURRENT_AMPERE: ampere})
 
     async def start_air_conditioning(
         self, vin: str, temperature: float | None = None

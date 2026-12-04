@@ -29,8 +29,8 @@ Options-Flow, Reauthentifizierung und Diagnose-Download.
 | `climate` | Standklimatisierung (an/aus, aktive Belüftung wenn das Fahrzeug sie unterstützt, Zieltemperatur), Standheizung (nur bei Fahrzeugen, die sie haben, siehe [Standheizung](#standheizung)) |
 | `switch` | Laden starten/stoppen, Stecker nach dem Laden entriegeln pro Ladeprofil (siehe [Ladeprofile](#ladeprofile)) |
 | `button` | API jetzt abrufen (ruft die MyŠkoda-API für das Fahrzeug sofort ab; kostet eine Anfrage des API-Kontingents und wird bei aktivem Rate-Limit abgelehnt), Fahrzeug aufwecken (siehe unten) |
-| `number` | Ladelimit (Ziel-Ladezustand), Abfrageintervalle pro Fahrzeug (normal / beim Laden), automatisches Wecken eines ladenden Fahrzeugs, Parkalarm-Wartezeit, Laufzeit der Standheizung, Ladeziel pro Ladeprofil |
-| `select` | Lademodus (nur wenn das Fahrzeug seine verfügbaren Lademodi meldet), Ladestrom pro Ladeprofil |
+| `number` | Ladelimit (Ziel-Ladezustand), Abfrageintervalle pro Fahrzeug (normal / beim Laden), automatisches Wecken eines ladenden Fahrzeugs, Parkalarm-Wartezeit, Laufzeit der Standheizung, Ladeziel pro Ladeprofil, Ladestrom in Ampere (nur wenn das Fahrzeug für `setChargingCurrent` einen Ampere-Wert akzeptiert) |
+| `select` | Lademodus (nur wenn das Fahrzeug seine verfügbaren Lademodi meldet), Ladestrom pro Ladeprofil, Ladestrom des Fahrzeugs als MAXIMUM / REDUCED (nur wenn das Fahrzeug für `setChargingCurrent` eine Stufe akzeptiert) |
 
 Sensoren und Steuerungen werden nur für die Daten und Fernbedienungen angelegt, die dein
 Fahrzeug tatsächlich meldet. Die Entitätenliste passt sich also an dein Auto an (Elektro, Plug-in-Hybrid
@@ -44,7 +44,7 @@ Fernsteuerungen deaktiviert und alle Sensoren aktiv lässt.
 Die Integration nutzt ausschließlich die öffentliche MyŠkoda-API. Folgende Funktionen sind daher
 nicht möglich, weil die öffentliche API dafür keinen Endpunkt hat: Ver-/Entriegeln, Hupen &
 Blinken, ein echter Wake-up-Aufruf (der Button „Fahrzeug aufwecken" ist nur ein Umweg, siehe unten), Scheibenheizung, Batterieschonmodus,
-Außentemperatur und Softwareversion. Der maximale Ladestrom lässt sich nur pro Ladeprofil ändern (siehe unten), nicht als allgemeine Einstellung. Die Verriegelung ist ein reiner `binary_sensor`.
+Außentemperatur und Softwareversion. Der maximale Ladestrom lässt sich für das Fahrzeug nur ändern, wenn es die Operation `setChargingCurrent` meldet (API 1.3.0; das Fahrzeug bestimmt, ob es eine Stufe oder einen Ampere-Wert annimmt), sonst nur pro Ladeprofil (siehe unten). Die Verriegelung ist ein reiner `binary_sensor`.
 
 ## Unterstützte Sprachen
 

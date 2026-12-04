@@ -109,6 +109,9 @@
       },
       "profile_min_charge": {
         "default": "mdi:battery-low"
+      },
+      "charging_current": {
+        "default": "mdi:current-ac"
       }
     },
     "button": {
@@ -138,6 +141,9 @@
         "default": "mdi:ev-plug-ccs2"
       },
       "profile_max_current": {
+        "default": "mdi:current-ac"
+      },
+      "charging_current": {
         "default": "mdi:current-ac"
       }
     },

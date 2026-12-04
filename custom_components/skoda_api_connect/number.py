@@ -2,20 +2,23 @@
 
 from __future__ import annotations
 
-from homeassistant.components.number import NumberEntity, NumberMode
-from homeassistant.const import PERCENTAGE, EntityCategory, UnitOfTime
+from homeassistant.components.number import NumberDeviceClass, NumberEntity, NumberMode
+from homeassistant.const import PERCENTAGE, EntityCategory, UnitOfElectricCurrent, UnitOfTime
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from .api import SkodaVehicle
 from .const import (
     AUTO_WAKE_NUMBER_MAX_MINUTES,
+    CHARGING_CURRENT_AMPERE,
     KEY_ALERT_GRACE,
     KEY_AUTO_WAKE,
     KEY_AUX_DURATION,
     MAX_ALERT_GRACE_MINUTES,
+    MAX_CHARGING_CURRENT_AMPERE,
     MAX_AUX_DURATION_MINUTES,
     MIN_AUX_DURATION_MINUTES,
+    MIN_CHARGING_CURRENT_AMPERE,
     MIN_AUTO_WAKE_MINUTES,
     MIN_SCAN_INTERVAL_MINUTES,
     POLL_INTERVAL_NUMBER_MAX_MINUTES,
@@ -38,11 +41,17 @@ async def async_setup_entry(
     has_charge_limit: set[str] = {
         vin for vin, vehicle in coordinator.data.vehicles.items() if _has_charge_limit(vehicle)
     }
+    has_charging_current: set[str] = {
+        vin
+        for vin, vehicle in coordinator.data.vehicles.items()
+        if vehicle.charging_current_parameter() == CHARGING_CURRENT_AMPERE
+    }
     async_add_entities(
         [
             SkodaChargeLimitNumber(coordinator, vin)
             for vin in has_charge_limit
         ]
+        + [SkodaChargingCurrentNumber(coordinator, vin) for vin in has_charging_current]
         + [
             SkodaPollIntervalNumber(entry, coordinator, vin, kind)
             for vin in coordinator.data.vehicles
@@ -102,6 +111,24 @@ async def async_setup_entry(
 
     entry.async_on_unload(coordinator.async_add_listener(_add_charge_limit_once_reported))
 
+    def _add_charging_current_once_listed() -> None:
+        """Add the charging current number once the vehicle lists its ampere field.
+
+        The vehicle lists the field of ``setChargingCurrent`` only once it reports its
+        charging settings, which can be later than the first poll.
+        """
+        new_entities = [
+            SkodaChargingCurrentNumber(coordinator, vin)
+            for vin, vehicle in coordinator.data.vehicles.items()
+            if vin not in has_charging_current
+            and vehicle.charging_current_parameter() == CHARGING_CURRENT_AMPERE
+        ]
+        has_charging_current.update(e.vin for e in new_entities)
+        if new_entities:
+            async_add_entities(new_entities)
+
+    entry.async_on_unload(coordinator.async_add_listener(_add_charging_current_once_listed))
+
 
 class SkodaChargeLimitNumber(SkodaVehicleEntity, NumberEntity):
     """Represents the target state-of-charge limit."""
@@ -133,6 +160,46 @@ class SkodaChargeLimitNumber(SkodaVehicleEntity, NumberEntity):
             self.vin,
             self.coordinator.api.set_charging_limit(self.vin, int(value)),
             Expectation("charge_limit", int(value), "charging"),
+        )
+
+
+class SkodaChargingCurrentNumber(SkodaVehicleEntity, NumberEntity):
+    """The maximum charging current of the vehicle in ampere.
+
+    Only for vehicles whose ``setChargingCurrent`` operation takes the
+    ``maxChargingCurrentAmpere`` field; vehicles that take a level (MAXIMUM / REDUCED) get a
+    select entity instead.
+    """
+
+    _attr_translation_key = "charging_current"
+    _expected_key = "charging_current_ampere"
+    _attr_device_class = NumberDeviceClass.CURRENT
+    _attr_native_unit_of_measurement = UnitOfElectricCurrent.AMPERE
+    # The vehicle rejects values it does not accept.
+    _attr_native_min_value = MIN_CHARGING_CURRENT_AMPERE
+    _attr_native_max_value = MAX_CHARGING_CURRENT_AMPERE
+    _attr_native_step = 1
+    _attr_mode = NumberMode.BOX
+
+    def __init__(self, coordinator: SkodaDataUpdateCoordinator, vin: str) -> None:
+        """Initialize the number entity."""
+        super().__init__(coordinator, vin)
+        self._attr_unique_id = f"{vin}_charging_current_ampere"
+
+    @property
+    def native_value(self) -> float | None:
+        """Return the maximum charging current the vehicle reports."""
+        if (expected := self._expected()) is not None:
+            return expected
+        value = self.vehicle.get("charging", "settings", "maxChargeCurrentAcAmpere")
+        return value if isinstance(value, (int, float)) else None
+
+    async def async_set_native_value(self, value: float) -> None:
+        """Set a new maximum charging current."""
+        await self.coordinator.async_command(
+            self.vin,
+            self.coordinator.api.set_charging_current_ampere(self.vin, int(value)),
+            Expectation("charging_current_ampere", int(value), "charging"),
         )
 
 

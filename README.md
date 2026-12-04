@@ -28,8 +28,8 @@ an options flow, reauthentication support, and a diagnostics download.
 | `climate` | Remote air conditioning (on/off, active ventilation if the vehicle supports it, target temperature), auxiliary heating (only for vehicles that have it, see [Auxiliary heating](#auxiliary-heating)) |
 | `switch` | Start/stop charging, unlock the plug after charging per charging profile (see [Charging profiles](#charging-profiles)) |
 | `button` | Poll API now (queries the MyŠkoda API for the vehicle immediately; costs one request of the API quota and is refused while the API is rate limited), Wake vehicle (see below) |
-| `number` | Charge limit (target state of charge), per-vehicle polling intervals (normal / while charging), automatic wake-up of a charging vehicle, parking alert grace period, auxiliary heating duration, target charge per charging profile |
-| `select` | Charge mode (only if the vehicle reports its available charge modes), charging current per charging profile |
+| `number` | Charge limit (target state of charge), per-vehicle polling intervals (normal / while charging), automatic wake-up of a charging vehicle, parking alert grace period, auxiliary heating duration, target charge per charging profile, charging current in ampere (only if the vehicle accepts an ampere value for `setChargingCurrent`) |
+| `select` | Charge mode (only if the vehicle reports its available charge modes), charging current per charging profile, charging current of the vehicle as MAXIMUM / REDUCED (only if the vehicle accepts a level for `setChargingCurrent`) |
 
 Sensors and controls are only created for the data and remote operations your specific vehicle
 reports, so the entity list adapts to your car (EV, PHEV, or combustion).
@@ -42,7 +42,7 @@ while keeping all sensors active.
 This integration uses only the public MyŠkoda API. The following are therefore not possible,
 because the public API has no endpoint for them: locking/unlocking, honk & flash, a real wake-up
 call (the button "Wake vehicle" is only a workaround, see below), window heating, battery care mode, outside temperature and software version. The maximum
-charging current can only be changed per charging profile (see below), not as a general setting. The lock is a read-only `binary_sensor`.
+charging current can be changed for the vehicle only if it lists the operation `setChargingCurrent` (API 1.3.0; the vehicle decides whether it takes a level or an ampere value), and otherwise only per charging profile (see below). The lock is a read-only `binary_sensor`.
 
 ## Supported languages
 
