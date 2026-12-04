@@ -21,9 +21,10 @@ from .const import (
     MIN_CHARGING_CURRENT_AMPERE,
     MIN_AUTO_WAKE_MINUTES,
     MIN_SCAN_INTERVAL_MINUTES,
+    SCAN_INTERVAL_STEP_MINUTES,
     POLL_INTERVAL_NUMBER_MAX_MINUTES,
 )
-from .coordinator import Expectation, SkodaConfigEntry, SkodaDataUpdateCoordinator
+from .coordinator import Expectation, SkodaConfigEntry, SkodaDataUpdateCoordinator, as_minutes
 from .entity import SkodaProfileEntity, SkodaVehicleEntity
 
 
@@ -213,7 +214,7 @@ class SkodaPollIntervalNumber(SkodaVehicleEntity, NumberEntity):
     _attr_native_unit_of_measurement = UnitOfTime.MINUTES
     _attr_native_min_value = MIN_SCAN_INTERVAL_MINUTES
     _attr_native_max_value = POLL_INTERVAL_NUMBER_MAX_MINUTES
-    _attr_native_step = 1
+    _attr_native_step = SCAN_INTERVAL_STEP_MINUTES
     _attr_mode = NumberMode.BOX
 
     def __init__(
@@ -233,7 +234,7 @@ class SkodaPollIntervalNumber(SkodaVehicleEntity, NumberEntity):
 
     async def async_set_native_value(self, value: float) -> None:
         """Persist the new interval; the entry's update listener applies it."""
-        self.coordinator.set_vehicle_option(self.vin, self._kind, int(value))
+        self.coordinator.set_vehicle_option(self.vin, self._kind, as_minutes(value))
         self.async_write_ha_state()
 
 

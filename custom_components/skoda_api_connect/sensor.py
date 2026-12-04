@@ -681,7 +681,7 @@ class SkodaPollIntervalSensor(SkodaVehicleEntity, SensorEntity):
         return True
 
     @property
-    def native_value(self) -> int:
+    def native_value(self) -> int | float:
         """Return the interval of the vehicle's current state (normal or charging)."""
         kind = self.coordinator.active_interval_kind(self.vin)
         return self.coordinator.interval_minutes(self.vin, kind)

@@ -54,6 +54,15 @@ _LOGGER = logging.getLogger(__name__)
 STORAGE_VERSION = 1
 STORAGE_SAVE_DELAY = 60
 # Without a wait time from the API, pause this long after a rate limit.
+def as_minutes(value: Any) -> int | float:
+    """Return a stored interval as int if it is a whole number of minutes, else as float.
+
+    The options flow stores floats (10.0); whole values stay ints so states read "10", not "10.0".
+    """
+    number = float(value)
+    return int(number) if number.is_integer() else number
+
+
 DEFAULT_RATE_LIMIT_BACKOFF = timedelta(minutes=15)
 MIN_RATE_LIMIT_BACKOFF = timedelta(minutes=1)
 # Added to the wait time reported by the API so the first request after it is not rejected again.
@@ -285,17 +294,17 @@ class SkodaDataUpdateCoordinator(DataUpdateCoordinator[SkodaData]):
             self.config_entry, options={**options, CONF_VEHICLE_INTERVALS: overrides}
         )
 
-    def interval_minutes(self, vin: str, kind: str) -> int:
+    def interval_minutes(self, vin: str, kind: str) -> int | float:
         """Return the configured interval of a vehicle; ``kind`` is "idle" or "charging"."""
         options = self.config_entry.options
         override = options.get(CONF_VEHICLE_INTERVALS, {}).get(vin, {}).get(kind)
         if override is not None:
-            return int(override)
+            return as_minutes(override)
         if kind == "charging":
-            return int(
+            return as_minutes(
                 options.get(CONF_CHARGING_SCAN_INTERVAL, DEFAULT_CHARGING_SCAN_INTERVAL_MINUTES)
             )
-        return int(options.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL_MINUTES))
+        return as_minutes(options.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL_MINUTES))
 
     def expected(self, vin: str, key: str) -> Any | None:
         """Return the state a command is expected to cause, or None if nothing is pending."""

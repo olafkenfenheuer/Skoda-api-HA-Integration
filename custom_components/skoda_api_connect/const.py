@@ -41,12 +41,14 @@ AUTO_WAKE_NUMBER_MAX_MINUTES: Final = 120
 # final), and every command counts against the same quota. One poll costs a single
 # request per vehicle, so 10 minutes (6 requests/hour) leaves most of the quota for commands.
 # MIN_SCAN_INTERVAL_MINUTES is a hard floor for the options flow and the polling interval
-# numbers. Note: 1 min = 60 requests/hour, which exceeds the quota of 48 requests/hour per
-# VIN; the coordinator then runs into HTTP 429 and pauses polling (rate limit backoff).
+# numbers; the intervals are set in steps of 0.5 minutes (30 seconds). Note: 0.5 min = 120 and
+# 1 min = 60 requests/hour, which exceeds the quota of 48 requests/hour per VIN; the
+# coordinator then runs into HTTP 429 and pauses polling (rate limit backoff).
 DEFAULT_SCAN_INTERVAL_MINUTES: Final = 10
 # Polling interval while a vehicle is charging (state changes are what you want to see).
 DEFAULT_CHARGING_SCAN_INTERVAL_MINUTES: Final = 5
-MIN_SCAN_INTERVAL_MINUTES: Final = 1
+MIN_SCAN_INTERVAL_MINUTES: Final = 0.5
+SCAN_INTERVAL_STEP_MINUTES: Final = 0.5
 MAX_SCAN_INTERVAL_MINUTES: Final = 1440
 # Upper end of the sliders of the per-vehicle polling interval number entities.
 POLL_INTERVAL_NUMBER_MAX_MINUTES: Final = 120

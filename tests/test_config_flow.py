@@ -159,6 +159,19 @@ async def test_options_flow_keeps_vehicle_intervals(hass: HomeAssistant) -> None
     assert entry.options[CONF_READ_ONLY] is True
 
 
+async def test_options_flow_accepts_half_minutes(hass: HomeAssistant, mock_entry) -> None:
+    mock_entry.add_to_hass(hass)
+    with patch(SETUP, return_value=True):
+        result = await hass.config_entries.options.async_init(mock_entry.entry_id)
+        result = await hass.config_entries.options.async_configure(
+            result["flow_id"],
+            {CONF_SCAN_INTERVAL: 0.5, CONF_CHARGING_SCAN_INTERVAL: 1.5, CONF_READ_ONLY: False},
+        )
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert mock_entry.options[CONF_SCAN_INTERVAL] == 0.5
+    assert mock_entry.options[CONF_CHARGING_SCAN_INTERVAL] == 1.5
+
+
 async def test_options_flow_rejects_below_minimum(hass: HomeAssistant, mock_entry) -> None:
     import voluptuous as vol
 

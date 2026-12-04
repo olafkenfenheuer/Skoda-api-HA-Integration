@@ -251,7 +251,7 @@ async def test_plugged_in_switch_overrides_global_option_per_vehicle(hass: HomeA
         p.stop()
 
 
-async def test_poll_interval_numbers_allow_three_minutes(hass: HomeAssistant) -> None:
+async def test_poll_interval_numbers_allow_the_minimum(hass: HomeAssistant) -> None:
     from homeassistant.helpers import entity_registry as er
 
     entry = _entry()
@@ -260,14 +260,47 @@ async def test_poll_interval_numbers_allow_three_minutes(hass: HomeAssistant) ->
         reg = er.async_get(hass)
         for kind in ("idle", "charging"):
             entity_id = reg.async_get_entity_id("number", DOMAIN, f"{VIN}_poll_interval_{kind}")
-            assert hass.states.get(entity_id).attributes["min"] == 1
+            attributes = hass.states.get(entity_id).attributes
+            assert attributes["min"] == 0.5
+            assert attributes["step"] == 0.5
             await hass.services.async_call(
-                "number", "set_value", {"entity_id": entity_id, "value": 1}, blocking=True
+                "number", "set_value", {"entity_id": entity_id, "value": 0.5}, blocking=True
             )
             await hass.async_block_till_done()
         c = entry.runtime_data
-        assert c.interval_minutes(VIN, "idle") == 1
-        assert c.interval_minutes(VIN, "charging") == 1
-        assert c.update_interval == timedelta(minutes=1)
+        assert c.interval_minutes(VIN, "idle") == 0.5
+        assert c.interval_minutes(VIN, "charging") == 0.5
+        assert c.update_interval == timedelta(seconds=30)
+    finally:
+        p.stop()
+
+
+async def test_poll_interval_keeps_half_minutes_and_whole_numbers(hass: HomeAssistant) -> None:
+    from homeassistant.helpers import entity_registry as er
+
+    entry = _entry()
+    mock, p = await _setup(hass, entry, {VIN: False})
+    try:
+        entity_id = er.async_get(hass).async_get_entity_id(
+            "number", DOMAIN, f"{VIN}_poll_interval_idle"
+        )
+        await hass.services.async_call(
+            "number", "set_value", {"entity_id": entity_id, "value": 1.5}, blocking=True
+        )
+        await hass.async_block_till_done()
+        c = entry.runtime_data
+        assert c.interval_minutes(VIN, "idle") == 1.5
+        assert c.update_interval == timedelta(seconds=90)
+        assert float(hass.states.get(entity_id).state) == 1.5
+
+        # Whole numbers stay ints, so states read "10" and not "10.0".
+        await hass.services.async_call(
+            "number", "set_value", {"entity_id": entity_id, "value": 10.0}, blocking=True
+        )
+        await hass.async_block_till_done()
+        stored = entry.options["vehicle_intervals"][VIN]["idle"]
+        assert stored == 10
+        assert isinstance(stored, int)
+        assert c.interval_minutes(VIN, "idle") == 10
     finally:
         p.stop()
