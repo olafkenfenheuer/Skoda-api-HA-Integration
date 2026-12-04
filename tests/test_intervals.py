@@ -260,14 +260,14 @@ async def test_poll_interval_numbers_allow_three_minutes(hass: HomeAssistant) ->
         reg = er.async_get(hass)
         for kind in ("idle", "charging"):
             entity_id = reg.async_get_entity_id("number", DOMAIN, f"{VIN}_poll_interval_{kind}")
-            assert hass.states.get(entity_id).attributes["min"] == 3
+            assert hass.states.get(entity_id).attributes["min"] == 1
             await hass.services.async_call(
-                "number", "set_value", {"entity_id": entity_id, "value": 3}, blocking=True
+                "number", "set_value", {"entity_id": entity_id, "value": 1}, blocking=True
             )
             await hass.async_block_till_done()
         c = entry.runtime_data
-        assert c.interval_minutes(VIN, "idle") == 3
-        assert c.interval_minutes(VIN, "charging") == 3
-        assert c.update_interval == timedelta(minutes=3)
+        assert c.interval_minutes(VIN, "idle") == 1
+        assert c.interval_minutes(VIN, "charging") == 1
+        assert c.update_interval == timedelta(minutes=1)
     finally:
         p.stop()
