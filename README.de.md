@@ -113,7 +113,7 @@ oder du eine Vorabversion testen möchtest), füge sie stattdessen als benutzerd
    bietet keine Fahrzeugliste, daher müssen die VINs manuell eingegeben werden.
 4. Home Assistant prüft den Schlüssel und legt pro Fahrzeug ein Gerät mit allen passenden Entitäten an.
 5. Nach der Einrichtung kannst du im Dialog **Konfigurieren** einstellen:
-   - das Abfrageintervall (3–1440 Minuten, Standard 10),
+   - das Abfrageintervall (1–1440 Minuten, Standard 10),
    - das kürzere Intervall **während des Ladens** (Standard 5),
    - ob dieses Ladeintervall **auch bei eingestecktem Ladekabel** gilt (Standard aus),
    - den Nur-Lese-Modus,
@@ -229,7 +229,7 @@ Der Blueprint **Škoda charging profile - change settings with safeguards** ruft
 Auslöser feuert und deine Bedingungen gelten, für langsame, seltene Änderungen: eine Tageszeit, eine Jahreszeit,
 die Hauslast. Du wählst das Profil, die zu ändernden Felder (Felder auf „nicht ändern“ bleiben, wie sie sind), den
 Sensor **Verbleibende API-Anfragen** und eine Pause. Gesendet wird nur, wenn die API noch genug Anfragen hat (eine
-Änderung kostet drei von 20 pro Stunde), keine frühere Änderung noch beim Fahrzeug aussteht, das Profil verfügbar
+Änderung kostet drei von 48 pro Stunde), keine frühere Änderung noch beim Fahrzeug aussteht, das Profil verfügbar
 ist und, wenn du den API-Status-Sensor wählst, die API funktioniert. Nach einer Änderung wartet er die Pause ab;
 Auslöser in dieser Zeit werden ignoriert.
 
@@ -352,10 +352,10 @@ Jedes Aufwecken (oder warum es entfiel oder fehlschlug) und jeder Alarm wird im 
 
 ### Ratenlimit
 
-Die API erlaubt derzeit **20 Anfragen pro Stunde und VIN** (laut Dokumentation noch nicht final).
+Die API erlaubt derzeit **48 Anfragen pro Stunde und VIN** (laut Dokumentation noch nicht final).
 Ein Poll kostet eine Anfrage pro Fahrzeug, jeder Fernbefehl eine weitere. Deshalb:
 
-- Standardintervall 10 Minuten (6 Anfragen/Stunde) bei 5 Minuten Minimum, und 5 Minuten, solange ein
+- Standardintervall 10 Minuten (6 Anfragen/Stunde) bei 1 Minute Minimum (1 Minute sind 60 Anfragen/Stunde und überschreiten das Kontingent von 48, taugt also nur kurzzeitig; ab etwa 2 Minuten dauerhaft tragbar), und 5 Minuten, solange ein
   Fahrzeug lädt bzw. – mit aktivierter Option – eingesteckt ist (12 Anfragen/Stunde – lass Platz für Befehle).
 - Nach Befehlen wird nicht jedes Mal aktualisiert; Befehle werden asynchron angenommen (HTTP 202),
   daher wird 30 Sekunden nach dem letzten Befehl einmal aktualisiert.
@@ -376,7 +376,7 @@ was ein Neuladen der Integration erfordern kann.
   gerade nicht abrufen kann (`…_UNAVAILABLE`, aufgeführt in den Attributen des API-Status-Sensors). Die
   Integration behält dann die zuletzt bekannten Daten dieses Teils mit ihrem alten Zeitstempel; der Sensor
   **Letzte Fahrzeugdaten** zeigt, wie alt er ist. Meist vergeht das von selbst.
-- **Das API-Kontingent ist aufgebraucht (20 Anfragen pro Stunde und Fahrzeug).** Die Integration pausiert das
+- **Das API-Kontingent ist aufgebraucht (48 Anfragen pro Stunde und Fahrzeug).** Die Integration pausiert das
   Abfragen, bis es zurück ist (API-Status „rate_limited“). Alles, was denselben Schlüssel nutzt, zählt mit, etwa die
   Swagger-Seite von Škoda oder andere Werkzeuge. Auch Befehle kosten Anfragen; eine Änderung an einem Ladeprofil
   kostet drei.

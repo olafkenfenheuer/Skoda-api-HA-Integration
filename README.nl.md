@@ -102,7 +102,7 @@ vernieuwd, of je wilt een pre-release uitproberen), voeg ze dan als aangepaste r
 2. Ga naar **Instellingen → Apparaten & services → Integratie toevoegen** en zoek "Škoda API Connect".
 3. Voer de API-sleutel en het VIN van elk voertuig in (meerdere VIN's gescheiden door komma's).
    De API heeft geen voertuiglijst, dus de VIN's moeten handmatig worden ingevoerd.
-4. Via **Configureren** wijzig je het pollinginterval (3-1440 minuten, standaard 10) of zet je
+4. Via **Configureren** wijzig je het pollinginterval (1-1440 minuten, standaard 10) of zet je
    de alleen-lezen-modus aan. Optioneel gebruik je het laadinterval ook zolang de laadkabel is aangesloten.
    Daar kies je ook de notify-services die het [parkeeralarm](#parkeeralarm) krijgen, of de entiteiten van een
    verwijderd [laadprofiel](#laadprofielen) worden verwijderd (alleen zichtbaar voor voertuigen met laadprofielen,
@@ -213,7 +213,7 @@ De blueprint **Škoda charging profile - change settings with safeguards** roept
 trigger afgaat en je voorwaarden gelden, voor trage, zeldzame wijzigingen: een tijdstip, een seizoen, de
 huisbelasting. Je kiest het profiel, de te wijzigen velden (velden op "niet wijzigen" blijven zoals ze zijn), de
 sensor **Resterende API-verzoeken** en een pauze. Er wordt alleen verzonden als de API nog genoeg verzoeken heeft
-(een wijziging kost drie van 20 per uur), een eerdere wijziging niet nog bij het voertuig wacht, het profiel
+(een wijziging kost drie van 48 per uur), een eerdere wijziging niet nog bij het voertuig wacht, het profiel
 beschikbaar is en, als je de API-statussensor kiest, de API werkt. Na een wijziging wacht hij de pauze af;
 triggers in die tijd worden genegeerd.
 
@@ -330,10 +330,10 @@ de sensor **Geparkeerd, niet beveiligd** te staan, zodat je achteraf ziet waarom
 
 ### Rate limits
 
-De API staat momenteel **20 verzoeken per uur per VIN** toe (niet definitief). Een poll kost
+De API staat momenteel **48 verzoeken per uur per VIN** toe (niet definitief). Een poll kost
 één verzoek per voertuig, elk commando nog één. Daarom:
 
-- is het standaardinterval 10 minuten (minimaal 3; 3 minuten gebruiken al de hele limiet van 20 verzoeken per uur, zonder ruimte voor commando's) en 5 minuten tijdens het laden (of bij aangesloten kabel, als je die optie aanzet);
+- is het standaardinterval 10 minuten (minimaal 1; 1 minuut is 60 verzoeken per uur en overschrijdt de limiet van 48, dus alleen kortstondig bruikbaar; vanaf ongeveer 2 minuten houdbaar) en 5 minuten tijdens het laden (of bij aangesloten kabel, als je die optie aanzet);
 - wordt na commando's slechts één keer ververst, 30 seconden na het laatste commando;
 - worden HTTP 429-antwoorden herkend en wordt het pollen gepauzeerd voor de door de API gemelde wachttijd (`Retry-After`,
   `RateLimit-Reset` of foutmelding; plus 30 seconden; maximaal 1 uur, 15 minuten als de API geen wachttijd geeft);
@@ -348,7 +348,7 @@ De API staat momenteel **20 verzoeken per uur per VIN** toe (niet definitief). E
   niet kan ophalen (`…_UNAVAILABLE`, vermeld in de attributen van de API-statussensor). De integratie bewaart dan
   de laatst bekende gegevens van dat deel met hun oude tijdstempel; de sensor **Laatste voertuiggegevens** toont
   hoe oud ze zijn. Meestal gaat het vanzelf over.
-- **Het API-quotum is op (20 verzoeken per uur en voertuig).** De integratie pauzeert het pollen tot het terug is
+- **Het API-quotum is op (48 verzoeken per uur en voertuig).** De integratie pauzeert het pollen tot het terug is
   (API-status "rate_limited"). Alles wat dezelfde sleutel gebruikt telt mee, zoals de Swagger-pagina van Škoda of
   andere tools. Ook commando's kosten verzoeken; een wijziging van een laadprofiel kost er drie.
 - **Een wijziging in de app en een vanuit Home Assistant overschrijven elkaar.** Het voertuig neemt een laadprofiel

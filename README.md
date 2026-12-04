@@ -110,7 +110,7 @@ want to try a pre-release), add it as a custom repository instead:
 4. Home Assistant validates the key and creates one device per vehicle with all applicable
    entities.
 5. After setup, open the integration's **Configure** dialog to change:
-   - the polling interval (3-1440 minutes, default 10),
+   - the polling interval (1-1440 minutes, default 10),
    - the shorter polling interval used **while charging** (default 5),
    - whether that charging interval is **also used while the cable is plugged in** (default off),
    - read-only mode,
@@ -240,7 +240,7 @@ start mode `HEATING` only if the vehicle reports a start mode. Not yet confirmed
 The blueprint **Škoda charging profile - change settings with safeguards** calls the action above when your
 trigger fires and your conditions hold, for slow, rare changes: a time of day, a season, the house load. Pick
 the profile, the fields to change (every field left at "do not change" stays as it is), the sensor **API requests
-remaining** and a pause. It only sends if the API still has enough requests left (a change costs three of 20 per
+remaining** and a pause. It only sends if the API still has enough requests left (a change costs three of 48 per
 hour), a previous change is not still waiting for the vehicle, the profile is available and, if you pick the API
 status sensor, the API works. After a change it waits for the pause; triggers in the meantime are ignored.
 
@@ -383,7 +383,7 @@ available, which can require reloading the integration.
   retrieve it right now (`…_UNAVAILABLE`, listed in the attributes of the API status sensor). The integration then
   keeps the last known data of that part with its old timestamp; the sensor **Last vehicle data** shows how old it
   is. It usually passes by itself.
-- **The API quota is used up (20 requests per hour and vehicle).** The integration pauses polling until it is back
+- **The API quota is used up (48 requests per hour and vehicle).** The integration pauses polling until it is back
   (API status "rate limited"). Everything that uses the same key counts, such as the Swagger page of Škoda or other
   tools. Commands cost requests too; a change to a charging profile costs three.
 - **A change in the app and one from Home Assistant overwrite each other.** The vehicle takes a charging profile as

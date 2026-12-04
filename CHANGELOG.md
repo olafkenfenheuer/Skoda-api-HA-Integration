@@ -7,6 +7,13 @@ All notable changes to this integration are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.5.13]
+
+### Changed
+
+- The minimum polling interval is lowered from 3 to 1 minute (options flow and per-vehicle polling interval numbers). The API now allows 48 requests per hour and VIN: a 1-minute interval (60 requests/hour) exceeds this quota and makes polling pause after HTTP 429 responses, so use it only for short periods.
+- Documentation and comments now state the new API quota of 48 requests per hour and VIN (previously 20).
+
 ## [0.5.11]
 
 ### Fixed
