@@ -7,6 +7,31 @@ Alle relevante wijzigingen aan deze integratie staan hier gedocumenteerd. De ind
 
 ## [Unreleased]
 
+## [0.5.16]
+
+### Fixed
+
+- Documentatie en commentaar noemden het API-quotum als 48 verzoeken per uur en VIN; het is in werkelijkheid **50** (bevestigd via de `RateLimit-Limit`-responseheader en [home-assistant/core#191871](https://github.com/home-assistant/core/issues/191871)). Geen codewijziging, want het quotum komt uit de responseheaders van de API, niet uit een vaste waarde.
+
+## [0.5.15]
+
+### Changed
+
+- De poll-intervallen (opties-flow en de number-entiteiten van het poll-interval per voertuig) zijn nu in stappen van 0,5 minuut instelbaar, met een minimum van 0,5 minuut (30 seconden). Gehele waarden worden nog steeds als geheel getal opgeslagen en weergegeven. De API staat 50 verzoeken per uur per VIN toe: 0,5 minuut (120 verzoeken/uur) en 1 minuut (60 verzoeken/uur) overschrijden dit quotum en laten het pollen pauzeren na HTTP 429-antwoorden, dus alleen kortstondig gebruiken.
+
+## [0.5.14]
+
+### Added
+
+- Laadstroom van het voertuig (nieuwe operatie `setChargingCurrent` van API 1.3.0, `PUT charging/current`). Welk aanvraagveld het voertuig accepteert, wordt gelezen uit `vehicleDependentParameters` van de operatie: voertuigen die `chargingCurrent` accepteren krijgen de keuzelijst **Laadstroom** (`MAXIMUM` / `REDUCED`), voertuigen die `maxChargingCurrentAmpere` accepteren krijgen het nummer **Laadstroom** in ampère (6-32 A, het voertuig weigert waarden die het niet accepteert). De entiteit wordt aangemaakt zodra het voertuig zijn veld meldt, wat later kan zijn dan de eerste poll. Zoals de andere bedieningselementen toont hij de verwachte waarde totdat het voertuig hem meldt, en is hij geblokkeerd in de alleen-lezen modus. Een wijziging kost één verzoek van het API-quotum.
+
+## [0.5.13]
+
+### Changed
+
+- Het minimale poll-interval wordt verlaagd van 3 naar 1 minuut (opties-flow en number-entiteiten van het poll-interval per voertuig). De API staat nu 50 verzoeken per uur per VIN toe: een interval van 1 minuut (60 verzoeken/uur) overschrijdt dit quotum en laat het pollen pauzeren na HTTP 429-antwoorden, dus alleen kortstondig gebruiken.
+- Documentatie en commentaar noemen nu het nieuwe API-quotum van 50 verzoeken per uur per VIN (voorheen 20).
+
 ## [0.5.11]
 
 ### Fixed

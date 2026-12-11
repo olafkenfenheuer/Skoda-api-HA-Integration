@@ -7,11 +7,17 @@ All notable changes to this integration are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.5.16]
+
+### Fixed
+
+- Documentation and comments stated the API quota as 48 requests per hour and VIN; it is actually **50** (confirmed from the `RateLimit-Limit` response header and [home-assistant/core#191871](https://github.com/home-assistant/core/issues/191871)). No code change, since the quota comes from the API's response headers, not a hard-coded value.
+
 ## [0.5.15]
 
 ### Changed
 
-- The polling intervals (options flow and the per-vehicle polling interval numbers) can now be set in steps of 0.5 minutes, with a minimum of 0.5 minutes (30 seconds). Whole values are still stored and shown as whole numbers. Note that the API allows 48 requests per hour and VIN: 0.5 minutes (120 requests/hour) and 1 minute (60 requests/hour) exceed this quota and make polling pause after HTTP 429 responses, so use them only for short periods.
+- The polling intervals (options flow and the per-vehicle polling interval numbers) can now be set in steps of 0.5 minutes, with a minimum of 0.5 minutes (30 seconds). Whole values are still stored and shown as whole numbers. Note that the API allows 50 requests per hour and VIN: 0.5 minutes (120 requests/hour) and 1 minute (60 requests/hour) exceed this quota and make polling pause after HTTP 429 responses, so use them only for short periods.
 
 ## [0.5.14]
 
@@ -23,8 +29,8 @@ All notable changes to this integration are documented here. The format follows
 
 ### Changed
 
-- The minimum polling interval is lowered from 3 to 1 minute (options flow and per-vehicle polling interval numbers). The API now allows 48 requests per hour and VIN: a 1-minute interval (60 requests/hour) exceeds this quota and makes polling pause after HTTP 429 responses, so use it only for short periods.
-- Documentation and comments now state the new API quota of 48 requests per hour and VIN (previously 20).
+- The minimum polling interval is lowered from 3 to 1 minute (options flow and per-vehicle polling interval numbers). The API now allows 50 requests per hour and VIN: a 1-minute interval (60 requests/hour) exceeds this quota and makes polling pause after HTTP 429 responses, so use it only for short periods.
+- Documentation and comments now state the new API quota of 50 requests per hour and VIN (previously 20).
 
 ## [0.5.11]
 

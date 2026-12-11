@@ -229,7 +229,7 @@ Der Blueprint **Škoda charging profile - change settings with safeguards** ruft
 Auslöser feuert und deine Bedingungen gelten, für langsame, seltene Änderungen: eine Tageszeit, eine Jahreszeit,
 die Hauslast. Du wählst das Profil, die zu ändernden Felder (Felder auf „nicht ändern“ bleiben, wie sie sind), den
 Sensor **Verbleibende API-Anfragen** und eine Pause. Gesendet wird nur, wenn die API noch genug Anfragen hat (eine
-Änderung kostet drei von 48 pro Stunde), keine frühere Änderung noch beim Fahrzeug aussteht, das Profil verfügbar
+Änderung kostet drei von 50 pro Stunde), keine frühere Änderung noch beim Fahrzeug aussteht, das Profil verfügbar
 ist und, wenn du den API-Status-Sensor wählst, die API funktioniert. Nach einer Änderung wartet er die Pause ab;
 Auslöser in dieser Zeit werden ignoriert.
 
@@ -352,10 +352,10 @@ Jedes Aufwecken (oder warum es entfiel oder fehlschlug) und jeder Alarm wird im 
 
 ### Ratenlimit
 
-Die API erlaubt derzeit **48 Anfragen pro Stunde und VIN** (laut Dokumentation noch nicht final).
+Die API erlaubt derzeit **50 Anfragen pro Stunde und VIN** (am 03.12.2026 von 20 angehoben; laut Dokumentation noch nicht final).
 Ein Poll kostet eine Anfrage pro Fahrzeug, jeder Fernbefehl eine weitere. Deshalb:
 
-- Standardintervall 10 Minuten (6 Anfragen/Stunde) bei 0,5 Minuten (30 Sekunden) Minimum in Schritten von 0,5 (0,5 Minuten sind 120 und 1 Minute 60 Anfragen/Stunde und überschreiten das Kontingent von 48, taugt also nur kurzzeitig; ab etwa 2 Minuten dauerhaft tragbar), und 5 Minuten, solange ein
+- Standardintervall 10 Minuten (6 Anfragen/Stunde) bei 0,5 Minuten (30 Sekunden) Minimum in Schritten von 0,5 (0,5 Minuten sind 120 und 1 Minute 60 Anfragen/Stunde und überschreiten das Kontingent von 50, taugt also nur kurzzeitig; ab etwa 2 Minuten dauerhaft tragbar), und 5 Minuten, solange ein
   Fahrzeug lädt bzw. – mit aktivierter Option – eingesteckt ist (12 Anfragen/Stunde – lass Platz für Befehle).
 - Nach Befehlen wird nicht jedes Mal aktualisiert; Befehle werden asynchron angenommen (HTTP 202),
   daher wird 30 Sekunden nach dem letzten Befehl einmal aktualisiert.
@@ -376,7 +376,7 @@ was ein Neuladen der Integration erfordern kann.
   gerade nicht abrufen kann (`…_UNAVAILABLE`, aufgeführt in den Attributen des API-Status-Sensors). Die
   Integration behält dann die zuletzt bekannten Daten dieses Teils mit ihrem alten Zeitstempel; der Sensor
   **Letzte Fahrzeugdaten** zeigt, wie alt er ist. Meist vergeht das von selbst.
-- **Das API-Kontingent ist aufgebraucht (48 Anfragen pro Stunde und Fahrzeug).** Die Integration pausiert das
+- **Das API-Kontingent ist aufgebraucht (50 Anfragen pro Stunde und Fahrzeug).** Die Integration pausiert das
   Abfragen, bis es zurück ist (API-Status „rate_limited“). Alles, was denselben Schlüssel nutzt, zählt mit, etwa die
   Swagger-Seite von Škoda oder andere Werkzeuge. Auch Befehle kosten Anfragen; eine Änderung an einem Ladeprofil
   kostet drei.

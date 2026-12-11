@@ -7,6 +7,31 @@ Alle relevanten Änderungen dieser Integration werden hier dokumentiert. Das For
 
 ## [Unreleased]
 
+## [0.5.16]
+
+### Fixed
+
+- Dokumentation und Kommentare nannten das API-Kontingent als 48 Anfragen pro Stunde und VIN; es sind tatsächlich **50** (bestätigt durch den `RateLimit-Limit`-Antwort-Header und [home-assistant/core#191871](https://github.com/home-assistant/core/issues/191871)). Keine Code-Änderung, da das Kontingent aus den Antwort-Headern der API kommt, nicht aus einem festen Wert.
+
+## [0.5.15]
+
+### Changed
+
+- Die Poll-Intervalle (Optionen-Flow und die Zahlen-Entitäten des Poll-Intervalls pro Fahrzeug) lassen sich jetzt in Schritten von 0,5 Minuten einstellen, mit einem Minimum von 0,5 Minuten (30 Sekunden). Ganze Werte werden weiterhin als ganze Zahlen gespeichert und angezeigt. Die API erlaubt 50 Anfragen pro Stunde und VIN: 0,5 Minuten (120 Anfragen/Stunde) und 1 Minute (60 Anfragen/Stunde) überschreiten dieses Kontingent und lassen das Polling nach HTTP-429-Antworten pausieren, also nur kurzzeitig verwenden.
+
+## [0.5.14]
+
+### Added
+
+- Ladestrom des Fahrzeugs (neue Operation `setChargingCurrent` der API 1.3.0, `PUT charging/current`). Welches Anfragefeld das Fahrzeug akzeptiert, wird aus `vehicleDependentParameters` der Operation gelesen: Fahrzeuge, die `chargingCurrent` annehmen, erhalten die Auswahl **Ladestrom** (`MAXIMUM` / `REDUCED`), Fahrzeuge, die `maxChargingCurrentAmpere` annehmen, erhalten die Zahl **Ladestrom** in Ampere (6-32 A, das Fahrzeug lehnt nicht akzeptierte Werte ab). Die Entität wird angelegt, sobald das Fahrzeug sein Feld meldet, was später als der erste Poll sein kann. Wie die anderen Bedienelemente zeigt sie den erwarteten Wert, bis das Fahrzeug ihn meldet, und ist im Nur-Lesen-Modus gesperrt. Eine Änderung kostet eine Anfrage der API-Quota.
+
+## [0.5.13]
+
+### Changed
+
+- Das minimale Poll-Intervall wird von 3 auf 1 Minute gesenkt (Optionen-Flow und Zahlen-Entitäten des Poll-Intervalls pro Fahrzeug). Die API erlaubt jetzt 50 Anfragen pro Stunde und VIN: Ein 1-Minuten-Intervall (60 Anfragen/Stunde) überschreitet dieses Kontingent und lässt das Polling nach HTTP-429-Antworten pausieren, also nur kurzzeitig verwenden.
+- Dokumentation und Kommentare nennen jetzt das neue API-Kontingent von 50 Anfragen pro Stunde und VIN (vorher 20).
+
 ## [0.5.11]
 
 ### Fixed
