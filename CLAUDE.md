@@ -42,7 +42,8 @@ python -m compileall -q custom_components           # quick syntax check
 
 ## API facts that shape the code
 
-- **Quota: 20 requests/hour/VIN** (documented as not final); every poll *and* every command counts.
+- **Quota: 50 requests/hour/VIN** (raised from 20 on 2026-12-03, see
+  home-assistant/core#191871; documented as not final); every poll *and* every command counts.
   Do not add extra requests (e.g. refresh after every command). 401/403 do not consume quota.
 - `GET /api/v1/vehicles/{vin}` returns `{vehicle, errors}`. Parts that are unsupported, disabled or
   failed are **omitted** and listed in `errors` - a missing field means *unknown*, never a value.

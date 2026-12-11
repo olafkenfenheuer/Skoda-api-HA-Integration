@@ -240,7 +240,7 @@ start mode `HEATING` only if the vehicle reports a start mode. Not yet confirmed
 The blueprint **Škoda charging profile - change settings with safeguards** calls the action above when your
 trigger fires and your conditions hold, for slow, rare changes: a time of day, a season, the house load. Pick
 the profile, the fields to change (every field left at "do not change" stays as it is), the sensor **API requests
-remaining** and a pause. It only sends if the API still has enough requests left (a change costs three of 48 per
+remaining** and a pause. It only sends if the API still has enough requests left (a change costs three of 50 per
 hour), a previous change is not still waiting for the vehicle, the profile is available and, if you pick the API
 status sensor, the API works. After a change it waits for the pause; triggers in the meantime are ignored.
 
@@ -355,12 +355,12 @@ Each wake-up (or why it was skipped or failed) and each alert is written to the 
 
 ### Rate limits
 
-The API currently allows **48 requests per hour per VIN** (documented as not final). A poll
-costs one request per vehicle, and every remote command costs one more. Therefore this
-integration:
+The API currently allows **50 requests per hour per VIN** (raised from 20 on 2026-12-03; documented
+as not final). A poll costs one request per vehicle, and every remote command costs one more.
+Therefore this integration:
 
 - Defaults to a 10-minute polling interval (6 requests/hour) with a 30-second minimum in steps of 30 seconds (note: 30 seconds are 120 and
-  1 minute is 60 requests/hour, both exceed the quota of 48, so they only work for short periods; about 2
+  1 minute is 60 requests/hour, both exceed the quota of 50, so they only work for short periods; about 2
   minutes or more is sustainable and leaves room for commands), and to 5 minutes
   while a vehicle is charging, or plugged in if you enable that option (12 requests/hour - leave room
   for commands).
@@ -383,7 +383,7 @@ available, which can require reloading the integration.
   retrieve it right now (`…_UNAVAILABLE`, listed in the attributes of the API status sensor). The integration then
   keeps the last known data of that part with its old timestamp; the sensor **Last vehicle data** shows how old it
   is. It usually passes by itself.
-- **The API quota is used up (48 requests per hour and vehicle).** The integration pauses polling until it is back
+- **The API quota is used up (50 requests per hour and vehicle).** The integration pauses polling until it is back
   (API status "rate limited"). Everything that uses the same key counts, such as the Swagger page of Škoda or other
   tools. Commands cost requests too; a change to a charging profile costs three.
 - **A change in the app and one from Home Assistant overwrite each other.** The vehicle takes a charging profile as

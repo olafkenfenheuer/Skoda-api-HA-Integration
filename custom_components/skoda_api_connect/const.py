@@ -37,12 +37,13 @@ MIN_AUTO_WAKE_MINUTES: Final = 10
 AUTO_WAKE_MIN_REQUESTS_REMAINING: Final = 6
 AUTO_WAKE_NUMBER_MAX_MINUTES: Final = 120
 
-# The public API allows 48 requests per hour and VIN (the limit is documented as not
-# final), and every command counts against the same quota. One poll costs a single
-# request per vehicle, so 10 minutes (6 requests/hour) leaves most of the quota for commands.
+# The public API allows 50 requests per hour and VIN (raised from 20 on 2026-12-03, see
+# home-assistant/core#191871; the limit is documented as not final), and every command counts
+# against the same quota. One poll costs a single request per vehicle, so 10 minutes (6
+# requests/hour) leaves most of the quota for commands.
 # MIN_SCAN_INTERVAL_MINUTES is a hard floor for the options flow and the polling interval
 # numbers; the intervals are set in steps of 0.5 minutes (30 seconds). Note: 0.5 min = 120 and
-# 1 min = 60 requests/hour, which exceeds the quota of 48 requests/hour per VIN; the
+# 1 min = 60 requests/hour, which exceeds the quota of 50 requests/hour per VIN; the
 # coordinator then runs into HTTP 429 and pauses polling (rate limit backoff).
 DEFAULT_SCAN_INTERVAL_MINUTES: Final = 10
 # Polling interval while a vehicle is charging (state changes are what you want to see).
