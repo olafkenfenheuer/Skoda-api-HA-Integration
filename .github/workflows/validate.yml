@@ -32,5 +32,8 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.14"
-      - run: pip install pytest-homeassistant-custom-component
+      # habluetooth 10.0.0 entfernte recover_adapter, das pytest-homeassistant-custom-component
+      # fest in seiner autouse Bluetooth-Mock-Fixture erwartet - bricht alle Tests, bis das
+      # Test-Plugin nachzieht. Pin entfernen, sobald eine kompatible Version erschienen ist.
+      - run: pip install "pytest-homeassistant-custom-component" "habluetooth<10"
       - run: pytest
